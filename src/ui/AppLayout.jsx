@@ -1,20 +1,20 @@
-import Header from './Header';
-import Loader from './Loader';
+import { Outlet, useNavigation } from "react-router-dom";
+import Header from "./Header";
+import Loader from "./Loader";
 
-function AppLayout({ children, isLoading, onLogoClick, onSearchSubmit, onUsernameClick }) {
+function AppLayout() {
+  const { state } = useNavigation();
+  const isLoading = state === "loading";
+
   return (
     <div className="grid h-screen grid-rows-[auto_1fr_auto]">
       {isLoading && <Loader />}
 
-      <Header 
-        onLogoClick={onLogoClick}
-        onSearchSubmit={onSearchSubmit}
-        onUsernameClick={onUsernameClick}
-      />
+      <Header />
 
       <div className="overflow-scroll">
         <main className="mx-auto max-w-3xl">
-          {children}
+          <Outlet />
         </main>
       </div>
 
