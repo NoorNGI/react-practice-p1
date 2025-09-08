@@ -8,6 +8,7 @@ import Error from "./ui/Error.jsx";
 import CreateOrder, {
   action as createOrderAction,
 } from "./features/order/CreateOrder.jsx";
+import Cart from "./features/cart/Cart.jsx";
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +25,10 @@ export const router = createBrowserRouter([
         loader: menuLoader,
         ErrorBoundary: Error,
       },
-
+      {
+        path: "/cart",
+        Component: Cart,
+      },
       {
         path: "/order/:orderId",
         Component: Order,
